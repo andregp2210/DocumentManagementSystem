@@ -1,0 +1,76 @@
+# --------------------------------------------------
+# GLOBAL SETTINGS
+# --------------------------------------------------
+# Ignore OS junk
+.DS_Store
+Thumbs.db
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# Env files (sensitive)
+.env
+.env.*
+!.env.example
+
+# --------------------------------------------------
+# FRONTEND (React + Vite)
+# --------------------------------------------------
+# Node modules
+node_modules/
+
+# Build output
+dist/
+build/
+
+# Vite cache
+.vite/
+
+# Typescript cache
+*.tsbuildinfo
+
+# Local dev tools
+.idea/
+.vscode/
+*.local
+
+# --------------------------------------------------
+# BACKEND (ASP.NET)
+# --------------------------------------------------
+# Build folders
+bin/
+obj/
+
+# User-specific files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Visual Studio cache
+.vs/
+
+# ASP.NET generated files
+Generated/
+GeneratedCode/
+
+# Publish output
+wwwroot/
+
+# IIS Express
+iisexpress/
+
+# --------------------------------------------------
+# GENERAL ARTIFACTS
+# --------------------------------------------------
+# Coverage / test output
+coverage/
+*.coverage
+*.coveragexml
+
+# Nuke / build scripts cache (if applicable)
+.nuke/
