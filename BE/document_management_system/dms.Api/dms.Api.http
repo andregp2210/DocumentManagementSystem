@@ -1,0 +1,35 @@
+@dms.Api_HostAddress = http://localhost:5068/api/v1
+
+POST {{dms.Api_HostAddress}}/document
+# Authorization: Bearer {{token}}
+Content-Type: multipart/form-data; boundary=----CustomBoundary
+
+------CustomBoundary
+Content-Disposition: form-data; name="Title"
+
+Reporte Financiero Q4 2024
+------CustomBoundary
+Content-Disposition: form-data; name="Description"
+
+Documento con información sensible sobre resultados financieros
+------CustomBoundary
+Content-Disposition: form-data; name="DocumentAccessType"
+
+Private
+------CustomBoundary
+Content-Disposition: form-data; name="Tags"
+
+finanzas
+------CustomBoundary
+Content-Disposition: form-data; name="Tags"
+
+q4_2024
+------CustomBoundary
+Content-Disposition: form-data; name="File"; filename="reporte.pdf"
+Content-Type: application/pdf
+
+< ./test-files/inquirer-cheatsheet.pdf
+------CustomBoundary--
+
+
+###

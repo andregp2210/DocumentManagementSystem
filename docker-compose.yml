@@ -1,0 +1,50 @@
+services:
+  backend:
+    container_name: dms-backend
+    build:
+      context: ./BE/document_management_system
+      dockerfile: dms.Api/Dockerfile
+    depends_on:
+      - sqlserver
+    environment:
+      ASPNETCORE_ENVIRONMENT: "Development"
+      ConnectionStrings__Document_Management_System: "Server=sqlserver,1433;Database=Document_Management_System;User Id=sa;Password=Abc12345;TrustServerCertificate=True;"
+      ASPNETCORE_URLS: "http://0.0.0.0:5000"
+    ports:
+      - "5000:5000"
+
+  frontend:
+    container_name: dms-frontend
+    build:
+      context: ./FE
+      dockerfile: Dockerfile
+    depends_on:
+      - backend
+    ports:
+      - "5173:80"
+
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: dms-sqlserver
+    environment:
+      ACCEPT_EULA: "Y"
+      SA_PASSWORD: "Abc12345"
+    ports:
+      - "1633:1433"
+    volumes:
+      - sql_data:/var/opt/mssql
+      - ./sql:/docker-entrypoint-initdb.d
+
+  migrations:
+    image: dms_migrations:latest
+    build:
+      context: ./BE/document_management_system
+      dockerfile: Dockerfile.migrations
+    depends_on:
+      - sqlserver
+    environment:
+      ASPNETCORE_ENVIRONMENT: "Development"
+      ConnectionStrings__Document_Management_System: "Server=localhost,1633;Database=Document_Management_System;User Id=sa;Password=Abc12345;TrustServerCertificate=True;"
+
+volumes:
+  sql_data:
